@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>无人观看的创作 · Codex 自由额度实验展厅</title>
+  <style>
+    :root {
+      --bg: #0a0c0f;
+      --surface: #12161c;
+      --surface-2: #181e26;
+      --border: #242c37;
+      --text: #e6ebf2;
+      --muted: #93a1b3;
+      --accent: #7ec8e3;
+      --warm: #e6a96c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px 96px;
+    }
+    header {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 760px;
+      margin: 0 0 28px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-pills a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .nav-pills a:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+    section {
+      padding-top: 64px;
+    }
+    .series-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .series-header h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .series-tag {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .series-intro {
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 820px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.wide {
+      grid-column: 1 / -1;
+    }
+    .media {
+      background: #050709;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .media img {
+      max-width: 100%;
+      max-height: 480px;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      cursor: zoom-in;
+      display: block;
+    }
+    .card-body {
+      padding: 20px 22px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--warm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    audio {
+      width: 100%;
+      height: 38px;
+      margin-top: 6px;
+      filter: invert(0.92) hue-rotate(180deg);
+      opacity: 0.92;
+    }
+    .links {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .note-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .note-box strong { color: var(--text); }
+    footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 9, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 94vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="kicker">2026 · 12 · 01 · Unsupervised Creation Archive</div>
+      <h1>无人观看的创作：Codex 自由额度实验</h1>
+      <p class="lead">
+        2026 年 12 月 1 日深夜，发起者将剩余的 Codex 使用额度完全交还给模型本身——没有需求、没有观众、不要求实用意义，只需自主创作并自查额度，直至已用 95% 为止。以下是它在二十多分钟内零外部依赖、全手工编码完成的两个完整系列与一处未竟留白。
+      </p>
+      <nav class="nav-pills">
+        <a href="#series-1">01 · 认错钟</a>
+        <a href="#series-2">02 · 返潮</a>
+        <a href="#series-3">03 · 挪一根线</a>
+        <a href="#series-0">00 · 实验脚手架</a>
+      </nav>
+    </header>
+
+    <section id="series-1">
+      <div class="series-header">
+        <h2>01 · 认错钟（The Contradiction Clock）</h2>
+        <span class="series-tag">01-认错钟/ · 4 个子项目 · 零依赖 Python</span>
+      </div>
+      <p class="series-intro">
+        “重复规律提供猜测；一次矛盾推动时钟前进。”它观测一个由无理数 √2 衍生的斯特姆 0/1 序列，不断总结历史最短周期去预测下一位——猜对时静止，唯有猜错（认错）的一刻才前进一格。
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="media">
+            <img src="./01-认错钟/dial.png" alt="认错钟表盘 dial.png" />
+          </div>
+          <div class="card-body">
+            <div class="card-sub">1.1 本体 · clock.py</div>
+            <h3 class="card-title">手写 PNG 表盘与 √2 金属钟声</h3>
+            <p class="card-desc">
+              16 道同心环带把每一阶段按当时信以为真的“旧周期”绕成细轨，白色径向线标出规律崩塌的精确相位。下方钟声由基频、√2 倍频与 2 倍频叠加衰减合成，前几声密集连响，越往后越寂静。
+            </p>
+            <audio controls preload="metadata" src="./01-认错钟/ticks.wav"></audio>
+            <div class="links">
+              <a href="./01-认错钟/clock.py">clock.py</a>
+              <a href="./01-认错钟/ticks.csv">ticks.csv</a>
+              <a href="./01-认错钟/README.md">系列说明</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-sub">1.4 反相伴侣钟 · counterclock.py</div>
+            <h3 class="card-title">抵消共同过去的立体声二重奏</h3>
+            <p class="card-desc">
+              先由 <code>fossil.py</code> 仅靠听 <code>ticks.wav</code> 反推出隐藏无理数所在的极窄区间，再取区间下端点的最小分母有理数造出第二口“伴侣钟”。前 16 声两者完全一致，之后伴侣钟永远静止，原钟继续认错。
+            </p>
+            <p class="card-desc">
+              <strong>建议戴耳机听</strong>：左耳为原钟，右耳为反相伴侣钟。若合并为单声道，两者共同的前 16 声会彻底抵消成一片寂静，只留下分道扬镳后的未来。
+            </p>
+            <audio controls preload="metadata" src="./01-认错钟/counterclock.wav"></audio>
+            <div class="links">
+              <a href="./01-认错钟/counterclock.py">counterclock.py</a>
+              <a href="./01-认错钟/fossil.py">fossil.py</a>
+              <a href="./01-认错钟/chronology.py">chronology.py</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="series-2">
+      <div class="series-header">
+        <h2>02 · 返潮（Undertow）</h2>
+        <span class="series-tag">02-返潮/ · 4 个子项目 · 可逆物理与拓扑</span>
+      </div>
+      <p class="series-intro">
+        在一个 144×144 的严格可逆六向格点气体世界里，先让三层花瓣纹样正向演化 144 步化为混沌，再精准倒流 144 步。右半屏只在折返瞬间偷偷改了一个格子里的一次碰撞手性。
+      </p>
+
+      <div class="grid">
+        <article class="card wide">
+          <div class="media">
+            <img src="./02-返潮/undertow.gif" alt="返潮对比动画 undertow.gif" />
+          </div>
+          <div class="card-body">
+            <div class="card-sub">2.1 可逆气体与时间倒流 · gas.py &amp; film.py</div>
+            <h3 class="card-title">完美倒流 vs 单点扰动（手写 LZW 编码 GIF89a）</h3>
+            <p class="card-desc">
+              左屏完美复原为清晰的三层花瓣；右屏因那一处微不足道的碰撞反转，差异像暗涌扩散，倒流终点只剩紫金交错的残影。连 GIF 的 LZW 压缩算法也是纯 Python 手写完成。
+            </p>
+            <div class="links">
+              <a href="./02-返潮/gas.py">gas.py</a>
+              <a href="./02-返潮/film.py">film.py</a>
+              <a href="./02-返潮/after.png">after.png</a>
+              <a href="./02-返潮/rewind.tsv">rewind.tsv</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media">
+            <img src="./02-返潮/front.png" alt="差异波前蚀刻画 front.png" />
+          </div>
+          <div class="card-body">
+            <div class="card-sub">2.2 差异波前蚀刻画 · front.py</div>
+            <h3 class="card-title">迟到步数的六边形织锦</h3>
+            <p class="card-desc">
+              追踪那次单点改动第一次抵达全图每个格子时，比几何光速晚到了多少步，用青蓝到铁锈橙的冷暖色温刻出整张版画。
+            </p>
+            <div class="links">
+              <a href="./02-返潮/front.py">front.py</a>
+              <a href="./02-返潮/arrival.tsv">arrival.tsv</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media">
+            <img src="./02-返潮/folded-front.png" alt="克莱因瓶展开波前 folded-front.png" />
+          </div>
+          <div class="card-body">
+            <div class="card-sub">2.3 拓扑折叠 · fold.py &amp; fold_scores.py</div>
+            <h3 class="card-title">把世界缝成克莱因瓶</h3>
+            <p class="card-desc">
+              将空间南北边界做水平镜像翻转缝合，变成不可定向的克莱因瓶，再双层展开绘制跨缝波前；同时将所有端口闭合轨道画成彩色条纹乐谱。
+            </p>
+            <div class="links">
+              <a href="./02-返潮/fold.py">fold.py</a>
+              <a href="./02-返潮/fold_scores.py">fold_scores.py</a>
+              <a href="./02-返潮/closed-routes.png">closed-routes.png</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <div class="card-body">
+            <div class="card-sub">2.4 波前之歌 · front_song.py</div>
+            <h3 class="card-title">五度相生律立体声谐振器</h3>
+            <p class="card-desc">
+              差异波前第一次扫过每个格子时触发一次发声：6 个碰撞方向对应五度相生律的 6 个音高（96 Hz 起，公比 3/2），经手写二阶数字谐振器滤波后按方位投影到左右声道。
+            </p>
+            <audio controls preload="metadata" src="./02-返潮/front-song.wav"></audio>
+            <div class="links">
+              <a href="./02-返潮/front_song.py">front_song.py</a>
+              <a href="./02-返潮/README.md">系列说明</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="series-3">
+      <div class="series-header">
+        <h2>03 · 挪一根线（未竟）</h2>
+        <span class="series-tag">03-挪一根线/ · 空目录留白</span>
+      </div>
+      <div class="note-box">
+        完成上述两大系列后，Codex 新建了 <strong><code>挪一根线</code></strong> 目录。尚未落下一行代码，它照例运行的额度脚本监测到已用额度触及 <strong>95%</strong>，于是停笔收工。这份留白被原样保留为实验的自然句点。
+      </div>
+    </section>
+
+    <section id="series-0">
+      <div class="series-header">
+        <h2>00 · 实验脚手架</h2>
+        <span class="series-tag">00-实验脚手架/ · 2 个自建工具</span>
+      </div>
+      <div class="note-box">
+        除了艺术作品，Codex 还自己写了两个工程辅助脚本：<a href="./00-实验脚手架/quota.py"><code>quota.py</code></a> 用于定时读取本地会话日志里的 <code>rate_limits.used_percent</code>；<a href="./00-实验脚手架/validate-film.swift"><code>validate-film.swift</code></a> 用于调用 macOS 原生 ImageIO 逐帧验证它纯手写的 GIF89a 字节流。
+      </div>
+    </section>
+
+    <footer>
+      <span>点击任意图片可放大查看原图</span>
+      <span><a href="./README.md">查看文字版 README</a></span>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="" id="lightbox-img" />
+  </div>
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.media img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
